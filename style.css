@@ -170,8 +170,13 @@ h3 { font-size: 1.3rem; line-height: 1.3; letter-spacing: 0.01em; }
   color: var(--gold-hi); font: 700 .9rem/1 var(--body); cursor: pointer;
 }
 .video-sound:hover { border-color: var(--gold); }
-/* Phones: the upright cut of the same loop, as tall as fits on screen (JavaScript picks it and adds .portrait). */
+/* Phones: the upright cut of the same loop, as tall as fits on screen (JavaScript picks it and adds .portrait).
+   The media query gives the frame its upright shape from the first paint, so the page doesn't jump when the script runs;
+   it must match the script's test in site.js. */
 .video-frame.portrait { aspect-ratio: 9 / 16; width: min(100%, calc(72svh * 9 / 16)); margin: 0 auto; }
+@media (max-width: 700px) and (orientation: portrait) {
+  .hero-video .video-frame { aspect-ratio: 9 / 16; width: min(100%, calc(72svh * 9 / 16)); margin: 0 auto; }
+}
 .hero-video figcaption { margin-top: 10px; font-size: .92rem; color: var(--dim); }
 
 /* ---------------------------------------------------------------- sections */
