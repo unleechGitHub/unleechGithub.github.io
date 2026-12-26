@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.unleech.standoff",
+      "sha256_cert_fingerprints": [
+        "79:B5:AE:C4:E7:3F:6D:21:0A:37:57:BF:39:39:D3:9B:45:3E:78:35:47:1B:99:D3:8D:AA:D3:98:29:B9:ED:C0",
+        "8D:3B:03:08:8C:56:17:62:82:D6:8D:6B:80:29:C1:5C:A5:78:14:E2:54:8A:AC:B3:60:0F:A0:84:92:0C:1D:83"
+      ]
+    }
+  }
+]

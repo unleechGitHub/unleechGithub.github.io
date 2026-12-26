@@ -1,0 +1,3 @@
+# GitHub Pages leaves out folders that start with a dot. Android reads /.well-known/assetlinks.json to let
+# invitation links (/duel/) open the game directly.
+include: [".well-known"]

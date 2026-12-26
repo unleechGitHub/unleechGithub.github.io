@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You're invited to a duel | StandOff: Enchanted</title>
+<meta name="description" content="A friend is waiting for you in StandOff: Enchanted. Open the invitation in the game to join their room.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin">
+<meta name="theme-color" content="#0b0912">
+<!-- What a chat app shows under the link -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="You're invited to a duel">
+<meta property="og:description" content="Open the link to join your friend's room in StandOff: Enchanted.">
+<meta property="og:image" content="https://standoffenchanted.fyi/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .invite { max-width: 620px; margin: 0 auto; padding: clamp(28px, 6vw, 64px) 20px 72px; text-align: center; }
+  .invite-logo { width: min(340px, 78%); height: auto; margin: 0 auto 26px; display: block; }
+  .invite h1 { font-size: clamp(1.9rem, 6.4vw, 2.8rem); margin: 0 0 12px; }
+  .room { margin: 26px 0; padding: 22px 18px; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--panel); }
+  .room p { margin: 0; }
+  .room-code { font: 700 clamp(2rem, 11vw, 3.1rem)/1.15 var(--head); letter-spacing: .14em; margin-right: -.14em; color: var(--gold-hi); user-select: all; }
+  .room .btn { margin-top: 14px; }
+  .invite-actions { display: grid; justify-items: center; gap: 18px; }
+  .invite-actions .btn-large { width: min(100%, 380px); }
+  .invite-steps { text-align: left; margin: 34px 0 0; padding: 0 0 0 1.3em; color: var(--muted); }
+  .invite-steps li { margin: 0 0 .7em; padding-left: .3em; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="invite">
+  <a href="/"><img class="invite-logo" src="/assets/logo-600.webp" width="600" height="194" alt="StandOff: Enchanted"></a>
+  <p class="kicker">Friend Duel</p>
+  <h1 id="title">You’re invited to a duel</h1>
+  <p class="lede" id="lede">Your friend’s room is open. Join them in the game.</p>
+
+  <div class="room" id="room" hidden>
+    <p class="kicker">Room code</p>
+    <p class="room-code" id="code"></p>
+    <button class="btn btn-ghost btn-small" id="copy" type="button">Copy code</button>
+  </div>
+
+  <div class="invite-actions">
+    <a class="btn btn-gold btn-large" id="open" href="#" hidden>Open in the game</a>
+    <a class="play-badge play-badge-large" href="https://play.google.com/store/apps/details?id=com.unleech.standoff&amp;referrer=utm_source%3Dstandoffenchanted.fyi%26utm_medium%3Dinvite%26utm_campaign%3Dduel" rel="noopener"><img src="/assets/google-play-badge.png" width="564" height="168" alt="Get it on Google Play"></a>
+  </div>
+
+  <ol class="invite-steps" id="steps">
+    <li><strong>Have the game?</strong> Press <strong>Open in the game</strong>. You go straight to your friend’s room.</li>
+    <li><strong>New here?</strong> Get it on Google Play, open it once, then tap your friend’s link again.</li>
+    <li><strong>Playing on a PC?</strong> In the game choose <strong>Friend Duel</strong>, type the room code and press <strong>Join with code</strong>.</li>
+  </ol>
+  <p class="note">Both of you need the latest version of the game. A room closes when your friend leaves it.</p>
+</main>
+<script>
+  // The code comes from the link, so only letters and digits are ever used (the game checks it again).
+  (function () {
+    var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+    var $ = function (id) { return document.getElementById(id); };
+    if (!/^[0-9A-Z]{4,12}$/.test(code)) {
+      $('title').textContent = 'This invitation has no room code';
+      $('lede').textContent = 'Ask your friend to send the link again from the Friend Duel page in the game.';
+      $('steps').hidden = true;
+      return;
+    }
+    $('code').textContent = code;
+    $('room').hidden = false;
+    // Phones with the game open the link by themselves. Browsers inside chat apps do not: this button does it there,
+    // and goes to Google Play if the game is not installed.
+    if (/Android/i.test(navigator.userAgent)) {
+      $('open').href = 'intent://standoffenchanted.fyi/duel/?c=' + code +
+        '#Intent;scheme=https;package=com.unleech.standoff;S.browser_fallback_url=' +
+        encodeURIComponent('https://play.google.com/store/apps/details?id=com.unleech.standoff') + ';end';
+      $('open').hidden = false;
+    } else {
+      $('lede').textContent = 'Your friend’s room is open. Open this link on your Android phone, or type the code in the game.';
+      $('steps').firstElementChild.innerHTML = '<strong>On your Android phone,</strong> open this same link. It takes you straight to your friend’s room.';
+    }
+    $('copy').addEventListener('click', function () {
+      navigator.clipboard.writeText(code).then(function () { $('copy').textContent = 'Copied'; });
+    });
+  })();
+</script>
+</body>
+</html>
