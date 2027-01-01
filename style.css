@@ -572,8 +572,11 @@ p, .lede { text-wrap: pretty; }
 .seasons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
 .season { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-align: center; padding-bottom: 10px; }
 .season img { width: 100%; height: auto; aspect-ratio: 480 / 473; object-fit: cover; display: block; margin-bottom: 14px; }
+.season { position: relative; }
+.season .season-item { width: 42%; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--gold); margin: -28% auto 10px; position: relative; background: var(--panel); box-shadow: 0 6px 18px rgba(0, 0, 0, .55); }
 .season h3 { font: 600 1.1rem/1.2 var(--head); margin: 0 8px 6px; }
 .season .passive { margin: 0 8px 8px; color: var(--gold); font: 600 .72rem/1.3 var(--head); letter-spacing: .08em; text-transform: uppercase; }
+.season .season-gift { margin: 0 10px 4px; color: var(--text); font-size: .98rem; }
 .season p:last-child { margin: 0 10px 8px; color: var(--muted); font-size: .9rem; }
 @media (max-width: 1080px) { .seasons { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .seasons { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
