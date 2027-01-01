@@ -144,7 +144,7 @@ if (shots) {
     let full = null, settled = true;
     const open = (i) => {
       if (!full) {
-        large.innerHTML = links.map((link) => `<li><img src="${link.getAttribute('href')}" alt="${link.querySelector('img').alt}" width="1600" height="900" loading="lazy"><p>${link.nextElementSibling.textContent}</p></li>`).join('');
+        large.innerHTML = links.map((link) => `<li><picture><source media="(max-width: 640px) and (orientation: portrait)" srcset="${link.dataset.tall}" width="1080" height="1920"><img src="${link.getAttribute('href')}" alt="${link.querySelector('img').alt}" width="1600" height="900" loading="lazy"></picture><p>${link.nextElementSibling.textContent}</p></li>`).join('');
       }
       viewer.showModal(); settled = false;
       if (!full) { full = strip(large); viewer.addEventListener('keydown', keys(full)); }
