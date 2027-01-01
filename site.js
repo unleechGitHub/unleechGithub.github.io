@@ -80,29 +80,95 @@ if (player && typeof player.showModal === 'function') {
   });
 });
 
-// Screenshots: each thumbnail links to the full-size image. With <dialog> support it opens in a viewer
-// on the page; Escape, the close button or a click outside closes it, and focus returns to the thumbnail.
-const viewer = document.querySelector('.viewer');
-if (viewer && typeof viewer.showModal === 'function') {
-  const image = viewer.querySelector('img');
-  let opener = null;
-  document.querySelectorAll('.gallery a').forEach((link) => {
-    link.addEventListener('click', (event) => {
+// Screenshots: one large picture at a time in a strip that scrolls sideways (a swipe, the arrows, the arrow keys or the
+// small pictures below). Pressing one opens it full screen, in a strip of its own. Without JavaScript the strip still
+// scrolls and each picture links to its full-size file.
+const strip = (track, onMove) => {
+  const slides = [...track.children];
+  const arrow = (side, text, label) => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = `shot-arrow shot-${side}`; button.textContent = text; button.setAttribute('aria-label', label);
+    track.after(button);
+    return button;
+  };
+  const middle = (slide) => slide.offsetLeft + slide.offsetWidth / 2 - track.clientWidth / 2;
+  const index = () => slides.reduce((best, slide, i) => (Math.abs(middle(slide) - track.scrollLeft) < Math.abs(middle(slides[best]) - track.scrollLeft) ? i : best), 0);
+  let at = -1, target = null, check = 0;          // target: where a press is heading, so quick presses add up
+  // The next picture glides in; one further away appears at once. A glide the browser drops is finished by hand.
+  const go = (i, smooth = true) => {
+    const to = Math.max(0, Math.min(slides.length - 1, i)), glide = smooth && !calmMotion() && Math.abs(to - index()) <= 1;
+    target = to;
+    track.scrollTo({ left: middle(slides[to]), behavior: glide ? 'smooth' : 'instant' });
+    if (!glide) { moved(); slides[to].animate([{ opacity: .3 }, { opacity: 1 }], { duration: calmMotion() ? 0 : 260 }); }
+    clearTimeout(check);
+    check = setTimeout(() => { if (target === to && index() !== to) track.scrollTo({ left: middle(slides[to]), behavior: 'instant' }); target = null; moved(); }, 900);
+  };
+  const back = arrow('back', '\u2039', 'Previous screenshot'), next = arrow('next', '\u203a', 'Next screenshot');
+  const moved = () => {
+    if (!track.clientWidth) return;                // closed: nothing to measure, so the last picture stays known
+    const now = index();
+    if (now === at) return;
+    at = now;
+    back.disabled = at === 0; next.disabled = at === slides.length - 1;
+    slides.forEach((slide, i) => slide.classList.toggle('on', i === at));
+    if (onMove) onMove(at);
+  };
+  const step = (by) => go((target === null ? index() : target) + by);
+  back.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
+  track.addEventListener('scroll', moved, { passive: true });
+  for (const hand of ['pointerdown', 'wheel']) track.addEventListener(hand, () => { target = null; }, { passive: true });
+  window.addEventListener('resize', () => { if (track.clientWidth) go(Math.max(0, at), false); });
+  moved();
+  return { go, step, shown: () => Math.max(0, at) };
+};
+const shots = document.querySelector('.gallery'), viewer = document.querySelector('.viewer');
+if (shots) {
+  const links = [...shots.querySelectorAll('a')], thumbs = document.createElement('div');
+  thumbs.className = 'shot-thumbs';
+  links.forEach((link, i) => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.setAttribute('aria-label', `Screenshot ${i + 1}: ${link.nextElementSibling.textContent}`);
+    button.innerHTML = `<img src="${link.querySelector('img').getAttribute('src')}" alt="" width="800" height="450" loading="lazy">`;
+    button.addEventListener('click', () => page.go(i));
+    thumbs.appendChild(button);
+  });
+  shots.parentNode.appendChild(thumbs);
+  const page = strip(shots, (at) => [...thumbs.children].forEach((button, i) => button.toggleAttribute('aria-current', i === at)));
+  const keys = (view) => (event) => {
+    const by = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (by) { event.preventDefault(); view.step(by); }
+  };
+  shots.addEventListener('keydown', keys(page));
+  if (viewer && typeof viewer.showModal === 'function') {
+    const large = viewer.querySelector('.viewer-track');
+    let full = null, settled = true;
+    const open = (i) => {
+      if (!full) {
+        large.innerHTML = links.map((link) => `<li><img src="${link.getAttribute('href')}" alt="${link.querySelector('img').alt}" width="1600" height="900" loading="lazy"><p>${link.nextElementSibling.textContent}</p></li>`).join('');
+      }
+      viewer.showModal(); settled = false;
+      if (!full) { full = strip(large); viewer.addEventListener('keydown', keys(full)); }
+      full.go(i, false);
+      viewer.querySelector('.viewer-close').focus();
+    };
+    links.forEach((link, i) => link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.button === 1) return;
       event.preventDefault();
-      opener = link;
-      const thumb = link.querySelector('img');
-      image.src = link.href;
-      image.alt = thumb ? thumb.alt : '';
-      viewer.showModal();
-    });
-  });
-  viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
-  viewer.addEventListener('click', (event) => { if (event.target === viewer) viewer.close(); });
-  viewer.addEventListener('close', () => {
-    image.removeAttribute('src');
-    if (opener) opener.focus();
-  });
+      open(i);
+    }));
+    // Closing returns to the picture last looked at. Done at once for a press or Escape; a phone's Back arrives as the close event.
+    const settle = () => {
+      if (!full || settled) return;
+      settled = true;
+      const i = full.shown();
+      page.go(i, false); links[i].focus({ preventScroll: true });
+    };
+    const shut = () => { viewer.close(); settle(); };
+    viewer.querySelector('.viewer-close').addEventListener('click', shut);
+    viewer.addEventListener('click', (event) => { if (event.target === viewer || event.target.matches('.viewer-track, .viewer-track li')) shut(); });
+    viewer.addEventListener('keydown', (event) => { if (event.key === 'Escape') { event.preventDefault(); shut(); } });
+    viewer.addEventListener('close', () => { if (!viewer.open) settle(); });
+  }
 }
 
 // Duelists: each emblem is a still picture (light to load). Hovering, focusing or tapping a card swaps in its

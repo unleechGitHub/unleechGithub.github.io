@@ -72,7 +72,7 @@
   NAMES.forEach((name) => {
     const move = MOVES[name], button = document.createElement('button');
     button.type = 'button'; button.className = 'clash-move'; button.dataset.move = name;
-    button.innerHTML = `<img src="assets/grimoire/${move.icon}painted.webp" width="128" height="128" alt=""><span class="clash-move-name">${name}</span><span class="clash-move-cost">${move.cost ? `${move.cost} mana` : 'Free'}</span><span class="clash-move-does">${move.does}</span>`;
+    button.innerHTML = `<img src="assets/grimoire/${move.icon}painted.webp" width="128" height="128" alt=""><span class="clash-move-cost" role="img" aria-label="${move.cost ? `${move.cost} mana` : 'Free'}">${'<i></i>'.repeat(move.cost)}</span><span class="clash-move-name">${name}</span><span class="clash-move-does">${move.does}</span>`;
     button.addEventListener('click', () => play(name));
     moves.appendChild(button); buttons[name] = button;
   });
