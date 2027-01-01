@@ -295,7 +295,8 @@
     <p class="note">Videos load from YouTube only when you press play.</p>
 
     <h3 class="sub-head" id="screenshots">Screenshots</h3>
-    <div class="shots">
+    <div class="turns" data-turns="screens" role="group" aria-label="How the game is held" hidden><button type="button" data-way="sideways" aria-pressed="true">Sideways</button><button type="button" data-way="upright" aria-pressed="false">Upright</button></div>
+    <div class="shots" id="screens">
       <ul class="gallery" tabindex="0" aria-label="Screenshots, scroll sideways">
         <li><a href="assets/shot-10-duel-1600.webp" data-tall="assets/up-duel-1080.webp"><picture><source media="(max-width: 640px) and (orientation: portrait)" srcset="assets/up-duel-540.webp 540w, assets/up-duel-1080.webp 1080w" sizes="66vw" width="1080" height="1920"><img src="assets/shot-10-duel-800.webp" srcset="assets/shot-10-duel-800.webp 800w, assets/shot-10-duel-1600.webp 1600w" sizes="(max-width: 860px) 88vw, 900px" width="1600" height="900" loading="lazy" alt="A spell crosses the courtyard of the Academy, seen from behind the Wizard"></picture></a><p>Read your rival, then cast</p></li>
         <li><a href="assets/shot-11-hud-1600.webp" data-tall="assets/up-hud-1080.webp"><picture><source media="(max-width: 640px) and (orientation: portrait)" srcset="assets/up-hud-540.webp 540w, assets/up-hud-1080.webp 1080w" sizes="66vw" width="1080" height="1920"><img src="assets/shot-11-hud-800.webp" srcset="assets/shot-11-hud-800.webp 800w, assets/shot-11-hud-1600.webp 1600w" sizes="(max-width: 860px) 88vw, 900px" width="1600" height="900" loading="lazy" alt="Mid-duel on the volcano with the full HUD"></picture></a><p>Health, mana and every spell in view</p></li>
@@ -390,7 +391,25 @@
     </ul>
   </section>
 
-  <!-- 5b. Seasons -->
+  <!-- 5b. Looks -->
+  <section class="section" id="looks" aria-labelledby="looks-title">
+    <div class="section-head">
+      <p class="kicker">Wings, companions, weapons</p>
+      <h2 id="looks-title">Make your duelist <span class="gold">your own.</span></h2>
+      <p class="lede">Wings that open when you charge. A companion that never leaves your side. All of it is earned by playing, and none of it changes a duel.</p>
+    </div>
+    <div class="shots" id="looks-strip">
+      <ul class="gallery" tabindex="0" aria-label="Wings, companions and weapons, scroll sideways">
+        <li><a href="assets/look-dawn-1600.webp" data-tall="assets/look-dawn-up-1080.webp"><picture><source media="(max-width: 640px) and (orientation: portrait)" srcset="assets/look-dawn-up-540.webp 540w, assets/look-dawn-up-1080.webp 1080w" sizes="66vw" width="1080" height="1920"><img src="assets/look-dawn-800.webp" srcset="assets/look-dawn-800.webp 800w, assets/look-dawn-1600.webp 1600w" sizes="(max-width: 860px) 88vw, 900px" width="1600" height="900" loading="lazy" alt="The Wizard with white feathered wings spread wide and an owl above the hood"></picture></a><p>Dawn Wings and the Archive Owl</p></li>
+        <li><a href="assets/look-drake-1600.webp" data-tall="assets/look-drake-up-1080.webp"><picture><source media="(max-width: 640px) and (orientation: portrait)" srcset="assets/look-drake-up-540.webp 540w, assets/look-drake-up-1080.webp 1080w" sizes="66vw" width="1080" height="1920"><img src="assets/look-drake-800.webp" srcset="assets/look-drake-800.webp 800w, assets/look-drake-1600.webp 1600w" sizes="(max-width: 860px) 88vw, 900px" width="1600" height="900" loading="lazy" alt="The Footman with red drake wings, a glowing blade and a small horned imp overhead"></picture></a><p>Drake Wings and the Cinder Imp</p></li>
+        <li><a href="assets/look-crystal-1600.webp" data-tall="assets/look-crystal-up-1080.webp"><picture><source media="(max-width: 640px) and (orientation: portrait)" srcset="assets/look-crystal-up-540.webp 540w, assets/look-crystal-up-1080.webp 1080w" sizes="66vw" width="1080" height="1920"><img src="assets/look-crystal-800.webp" srcset="assets/look-crystal-800.webp 800w, assets/look-crystal-1600.webp 1600w" sizes="(max-width: 860px) 88vw, 900px" width="1600" height="900" loading="lazy" alt="The Lich with wings of blue crystal and a pale ghost overhead"></picture></a><p>Crystal Wings and the Lantern Ghost</p></li>
+        <li><a href="assets/look-companions-1600.webp" data-tall="assets/look-companions-up-1080.webp"><picture><source media="(max-width: 640px) and (orientation: portrait)" srcset="assets/look-companions-up-540.webp 540w, assets/look-companions-up-1080.webp 1080w" sizes="66vw" width="1080" height="1920"><img src="assets/look-companions-800.webp" srcset="assets/look-companions-800.webp 800w, assets/look-companions-1600.webp 1600w" sizes="(max-width: 860px) 88vw, 900px" width="1600" height="900" loading="lazy" alt="The owl, the imp and the ghost seen close"></picture></a><p>Three companions, always at your side</p></li>
+        <li><a href="assets/look-weapons-1600.webp" data-tall="assets/look-weapons-up-1080.webp"><picture><source media="(max-width: 640px) and (orientation: portrait)" srcset="assets/look-weapons-up-540.webp 540w, assets/look-weapons-up-1080.webp 1080w" sizes="66vw" width="1080" height="1920"><img src="assets/look-weapons-800.webp" srcset="assets/look-weapons-800.webp 800w, assets/look-weapons-1600.webp 1600w" sizes="(max-width: 860px) 88vw, 900px" width="1600" height="900" loading="lazy" alt="The Wizard with a prism scepter, the Lich with a scythe and the Footman with a halberd"></picture></a><p>New weapons for the Wizard, Lich and Footman</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5c. Seasons -->
   <section class="section" id="seasons" aria-labelledby="seasons-title">
     <div class="section-head">
       <p class="kicker">Six seasons, every year</p>

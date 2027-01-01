@@ -85,6 +85,8 @@ if (player && typeof player.showModal === 'function') {
 // scrolls and each picture links to its full-size file.
 const strip = (track, onMove) => {
   const slides = [...track.children];
+  if (track.end) track.end.abort();                // made again on the same track (full screen): the old one lets go
+  const signal = (track.end = new AbortController()).signal;
   const arrow = (side, text, label) => {
     const button = document.createElement('button');
     button.type = 'button'; button.className = `shot-arrow shot-${side}`; button.textContent = text; button.setAttribute('aria-label', label);
@@ -115,60 +117,75 @@ const strip = (track, onMove) => {
   };
   const step = (by) => go((target === null ? index() : target) + by);
   back.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
-  track.addEventListener('scroll', moved, { passive: true });
-  for (const hand of ['pointerdown', 'wheel']) track.addEventListener(hand, () => { target = null; }, { passive: true });
-  window.addEventListener('resize', () => { if (track.clientWidth) go(Math.max(0, at), false); });
+  track.addEventListener('scroll', moved, { passive: true, signal });
+  for (const hand of ['pointerdown', 'wheel']) track.addEventListener(hand, () => { target = null; }, { passive: true, signal });
+  window.addEventListener('resize', () => { if (track.clientWidth) go(Math.max(0, at), false); }, { signal });
   moved();
   return { go, step, shown: () => Math.max(0, at) };
 };
-const shots = document.querySelector('.gallery'), viewer = document.querySelector('.viewer');
-if (shots) {
-  const links = [...shots.querySelectorAll('a')], thumbs = document.createElement('div');
+// Each strip holds every picture twice: sideways and upright (data-tall). It opens the way the device is held; the
+// Sideways / Upright switch, where there is one, shows the other set.
+const viewer = document.querySelector('.viewer'), upright = window.matchMedia('(max-width: 640px) and (orientation: portrait)');
+const viewerTrack = viewer && typeof viewer.showModal === 'function' ? viewer.querySelector('.viewer-track') : null;
+const keys = (view) => (event) => {
+  const by = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+  if (by) { event.preventDefault(); view().step(by); }
+};
+let full = null, closed = null;                    // the full-screen strip, and what to do when it shuts
+document.querySelectorAll('.shots').forEach((box) => {
+  const shots = box.querySelector('.gallery'), links = [...shots.querySelectorAll('a')], thumbs = document.createElement('div');
   thumbs.className = 'shot-thumbs';
   links.forEach((link, i) => {
     const button = document.createElement('button');
-    button.type = 'button'; button.setAttribute('aria-label', `Screenshot ${i + 1}: ${link.nextElementSibling.textContent}`);
+    button.type = 'button'; button.setAttribute('aria-label', `Picture ${i + 1}: ${link.nextElementSibling.textContent}`);
     button.innerHTML = `<img src="${link.querySelector('img').getAttribute('src')}" alt="" width="800" height="450" loading="lazy">`;
     button.addEventListener('click', () => page.go(i));
     thumbs.appendChild(button);
   });
-  shots.parentNode.appendChild(thumbs);
+  box.appendChild(thumbs);
   const page = strip(shots, (at) => [...thumbs.children].forEach((button, i) => button.toggleAttribute('aria-current', i === at)));
-  const keys = (view) => (event) => {
-    const by = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-    if (by) { event.preventDefault(); view.step(by); }
+  shots.addEventListener('keydown', keys(() => page));
+
+  let tall = upright.matches, chosen = false;
+  const buttons = [...document.querySelectorAll(`[data-turns="${box.id}"] button`)];
+  const turn = (to) => {
+    const at = page.shown();
+    tall = to;
+    box.classList.toggle('upright', tall); box.classList.toggle('sideways', !tall);
+    links.forEach((link) => { link.querySelector('source').media = tall ? 'all' : 'not all'; });
+    buttons.forEach((button) => button.setAttribute('aria-pressed', String((button.dataset.way === 'upright') === tall)));
+    page.go(at, false);
   };
-  shots.addEventListener('keydown', keys(page));
-  if (viewer && typeof viewer.showModal === 'function') {
-    const large = viewer.querySelector('.viewer-track');
-    let full = null, settled = true;
-    const open = (i) => {
-      if (!full) {
-        large.innerHTML = links.map((link) => `<li><picture><source media="(max-width: 640px) and (orientation: portrait)" srcset="${link.dataset.tall}" width="1080" height="1920"><img src="${link.getAttribute('href')}" alt="${link.querySelector('img').alt}" width="1600" height="900" loading="lazy"></picture><p>${link.nextElementSibling.textContent}</p></li>`).join('');
-      }
-      viewer.showModal(); settled = false;
-      if (!full) { full = strip(large); viewer.addEventListener('keydown', keys(full)); }
-      full.go(i, false);
-      viewer.querySelector('.viewer-close').focus();
-    };
-    links.forEach((link, i) => link.addEventListener('click', (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button === 1) return;
-      event.preventDefault();
-      open(i);
-    }));
-    // Closing returns to the picture last looked at. Done at once for a press or Escape; a phone's Back arrives as the close event.
-    const settle = () => {
-      if (!full || settled) return;
-      settled = true;
-      const i = full.shown();
-      page.go(i, false); links[i].focus({ preventScroll: true });
-    };
-    const shut = () => { viewer.close(); settle(); };
-    viewer.querySelector('.viewer-close').addEventListener('click', shut);
-    viewer.addEventListener('click', (event) => { if (event.target === viewer || event.target.matches('.viewer-track, .viewer-track li')) shut(); });
-    viewer.addEventListener('keydown', (event) => { if (event.key === 'Escape') { event.preventDefault(); shut(); } });
-    viewer.addEventListener('close', () => { if (!viewer.open) settle(); });
-  }
+  buttons.forEach((button) => { button.parentNode.hidden = false; button.addEventListener('click', () => { chosen = true; turn(button.dataset.way === 'upright'); }); });
+  upright.addEventListener('change', () => { if (!chosen) turn(upright.matches); });
+  turn(tall);
+
+  if (!viewerTrack) return;
+  const open = (i) => {
+    viewerTrack.innerHTML = links.map((link) => `<li><img src="${tall ? link.dataset.tall : link.getAttribute('href')}" alt="${link.querySelector('img').alt}" width="${tall ? 1080 : 1600}" height="${tall ? 1920 : 900}" loading="lazy"><p>${link.nextElementSibling.textContent}</p></li>`).join('');
+    viewer.querySelectorAll('.shot-arrow').forEach((arrow) => arrow.remove());
+    viewer.showModal();
+    full = strip(viewerTrack);
+    full.go(i, false);
+    // Closing returns to the picture last looked at.
+    closed = () => { const now = full.shown(); page.go(now, false); links[now].focus({ preventScroll: true }); };
+    viewer.querySelector('.viewer-close').focus();
+  };
+  links.forEach((link, i) => link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.button === 1) return;
+    event.preventDefault();
+    open(i);
+  }));
+});
+if (viewerTrack) {
+  // Done at once for a press or Escape; a phone's Back arrives as the close event.
+  const settle = () => { const then = closed; closed = null; if (then) then(); };
+  const shut = () => { viewer.close(); settle(); };
+  viewer.addEventListener('keydown', keys(() => full));
+  viewer.querySelector('.viewer-close').addEventListener('click', shut);
+  viewer.addEventListener('click', (event) => { if (event.target === viewer || event.target.matches('.viewer-track, .viewer-track li')) shut(); });
+  viewer.addEventListener('keydown', (event) => { if (event.key === 'Escape') { event.preventDefault(); shut(); } });
+  viewer.addEventListener('close', () => { if (!viewer.open) settle(); });
 }
 
 // Duelists: each emblem is a still picture (light to load). Hovering, focusing or tapping a card swaps in its
