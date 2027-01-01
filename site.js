@@ -124,10 +124,10 @@ document.querySelectorAll('.duelist').forEach((card) => {
   card.addEventListener('blur', stop);
 });
 
-// The gameplay video in the hero (self-hosted, 28.8 s, a loop). Without JavaScript it is a plain video with controls
+// The gameplay video in the hero (self-hosted, 19.2 s, a loop). Without JavaScript it is a plain video with controls
 // that loads nothing until played. With it: on a wide screen, unless the visitor prefers reduced motion or saves data,
-// it plays muted and looping while in view (the 720p file, about 5 MB), with a Sound on button; on a phone it waits for
-// a tap and then plays with sound (the 480p file, about 2.6 MB, or the upright cut below). "Watch gameplay" plays it with sound from the start.
+// it plays muted and looping while in view (the 720p file, about 6 MB), with a Sound on button; on a phone it waits for
+// a tap and then plays with sound (the 480p file, about 2.7 MB, or the upright cut below). "Watch gameplay" plays it with sound from the start.
 const heroVideo = document.querySelector('video.gameplay');
 if (heroVideo) {
   const frame = heroVideo.closest('.video-frame');
@@ -136,7 +136,7 @@ if (heroVideo) {
   const saveData = navigator.connection && navigator.connection.saveData;
   const wide = window.matchMedia('(min-width: 981px)');
   const ambient = wide.matches && !calmMotion() && !saveData;
-  // A phone held upright gets the upright cut of the loop (540 x 960, about 3.5 MB), framed 9:16.
+  // A phone held upright gets the upright cut of the loop (540 x 960, about 3.4 MB), framed 9:16.
   const upright = window.matchMedia('(max-width: 700px) and (orientation: portrait)').matches && heroVideo.dataset.srcPortrait;
   heroVideo.controls = false;
   if (upright) {

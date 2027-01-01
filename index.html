@@ -69,11 +69,11 @@
       "trailer": [
         {
           "@type": "VideoObject",
-          "name": "StandOff: Enchanted gameplay: a duel decided at 2 HP",
-          "description": "Real gameplay: the Wizard against the Thornfury Devil. Fire beats Grass, Earth shatters the Guard, Water leaves Weaken, and two Convergences meet at 2 HP.",
+          "name": "StandOff: Enchanted gameplay: spells that beat spells",
+          "description": "Real gameplay: the Wizard against five rivals in four lands. Three sigils make a Convergence, Fire beats Grass, Water beats Fire, Earth breaks a Guard, and Void steals mana.",
           "thumbnailUrl": "https://standoffenchanted.fyi/assets/gameplay-poster-1280.webp",
-          "uploadDate": "2026-11-19T12:00:00+08:00",
-          "duration": "PT28S",
+          "uploadDate": "2027-01-01T12:00:00+08:00",
+          "duration": "PT19S",
           "contentUrl": "https://standoffenchanted.fyi/assets/gameplay-loop-720.mp4"
         },
         {
@@ -174,41 +174,54 @@
       <figure class="hero-video" id="gameplay-video">
         <div class="video-frame">
           <video class="gameplay" poster="assets/gameplay-poster-1280.webp" preload="none" playsinline loop controls
-                 data-src-large="assets/gameplay-loop-720.mp4" data-src-small="assets/gameplay-loop-480.mp4" data-src-portrait="assets/gameplay-loop-portrait.mp4" data-poster-portrait="assets/gameplay-poster-portrait.webp" aria-label="Gameplay: a duel decided at 2 HP">
+                 data-src-large="assets/gameplay-loop-720.mp4" data-src-small="assets/gameplay-loop-480.mp4" data-src-portrait="assets/gameplay-loop-portrait.mp4" data-poster-portrait="assets/gameplay-poster-portrait.webp" aria-label="Gameplay: a Convergence lands, then Fire beats Grass, Water beats Fire, Earth breaks a Guard and Void steals mana">
             <source src="assets/gameplay-loop-480.mp4" type="video/mp4">
           </video>
           <button type="button" class="video-start" hidden><span class="play" aria-hidden="true"></span><span class="sr-only">Play the gameplay video with sound</span></button>
           <button type="button" class="video-sound" hidden aria-pressed="false">Sound on</button>
         </div>
-        <figcaption>Real gameplay: the Wizard against the Thornfury Devil, decided at 2 HP.</figcaption>
+        <figcaption>Real gameplay: every spell beats one and fears another.</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- 2. The hook in three steps -->
+  <!-- 2. The hook: a duel in miniature (clash.js), and the three steps in words -->
   <section class="section" id="how" aria-labelledby="how-title">
     <div class="section-head">
-      <p class="kicker">How a duel plays</p>
+      <p class="kicker">Try a clash</p>
       <h2 id="how-title">Victory isn’t luck. <span class="gold">It’s reading your rival.</span></h2>
     </div>
-    <ol class="beats">
-      <li>
-        <img src="assets/step-choose-800.webp" srcset="assets/step-choose-800.webp 800w, assets/step-choose-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 360px" width="800" height="450" loading="lazy" alt="The start of a duel: both duelists' health and mana at the top, the spell wheel at the right">
-        <h3><span class="beat-num">1</span>Choose your spell</h3>
-        <p>Six schools of magic, plus Guard and Charge. Every spell costs mana, and every number is on the table.</p>
-      </li>
-      <li>
-        <img src="assets/step-read-800.webp" srcset="assets/step-read-800.webp 800w, assets/step-read-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 360px" width="800" height="450" loading="lazy" alt="The Wizard and the Thornfury Devil face off as both prepare their final spell">
-        <h3><span class="beat-num">2</span>Read your rival</h3>
-        <p>You both choose at the same time. Only their next move is hidden: guess what they will do, and pick what beats it.</p>
-      </li>
-      <li>
-        <img src="assets/step-clash-800.webp" srcset="assets/step-clash-800.webp 800w, assets/step-clash-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 360px" width="800" height="450" loading="lazy" alt="A fireball streaks toward a Grass spell in the middle of the arena">
-        <h3><span class="beat-num">3</span>Win the clash</h3>
-        <p>The spells meet and the stronger one wins. Fire has the edge over Grass, Grass over Water, and Water over Fire.</p>
-      </li>
+    <div class="clash" role="group" aria-label="Try a clash: a duel in miniature">
+      <div class="clash-stage">
+        <picture>
+          <img class="clash-plate" src="assets/clash-stage-1600.webp" srcset="assets/clash-stage-960.webp 960w, assets/clash-stage-1600.webp 1600w" sizes="(max-width: 1160px) 94vw, 1064px" width="1600" height="900" loading="lazy" alt="The Wizard and the Lich face each other in the courtyard of the Academy">
+        </picture>
+        <video data-src="assets/clash-stage.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <canvas aria-hidden="true"></canvas>
+        <div class="clash-side clash-you"><b>You</b><div class="clash-hp"><i></i><b></b></div><div class="clash-mana" role="img"></div></div>
+        <div class="clash-side clash-rival"><b>The Lich</b><div class="clash-hp"><i></i><b></b></div><div class="clash-mana" role="img"></div></div>
+        <div class="clash-card clash-card-you" aria-hidden="true"><img alt="" width="128" height="128"><b></b><span></span></div>
+        <div class="clash-card clash-card-rival" aria-hidden="true"><img alt="" width="128" height="128"><b></b><span></span></div>
+      </div>
+      <div class="clash-panel">
+        <p class="clash-words" aria-live="polite"></p>
+        <p class="clash-read"></p>
+        <div class="clash-moves"></div>
+        <div class="clash-over" hidden>
+          <h3></h3>
+          <p></p>
+          <div class="hero-actions">
+            <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.unleech.standoff&amp;referrer=utm_source%3Dstandoffenchanted.fyi%26utm_medium%3Dwebsite%26utm_campaign%3Dclash" rel="noopener" target="_blank" data-cta="clash"><img src="assets/google-play-badge.png" width="564" height="168" alt="Get it on Google Play"></a>
+            <button type="button" class="btn btn-ghost">Duel again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><h3>Choose in secret</h3><p>Six schools of magic, plus Guard and Charge. Every spell costs mana, and every number is on the table.</p></li>
+      <li><h3>Read what they can do</h3><p>You both choose at the same time. Only their next move is hidden, so watch their mana and pick what beats it.</p></li>
+      <li><h3>Meet in the middle</h3><p>The stronger spell wins, and only the difference hurts. Fire beats Grass, Grass beats Water, Water beats Fire.</p></li>
     </ol>
-    <p class="beat-line">Think rock-paper-scissors with mana, open numbers and effects that last: every choice is a read, not a guess.</p>
   </section>
 
   <!-- 3. The game in action -->
@@ -283,12 +296,12 @@
 
     <h3 class="sub-head" id="screenshots">Screenshots</h3>
     <ul class="gallery">
-      <li><a href="assets/shot-09-hud-1600.webp"><img src="assets/shot-09-hud-800.webp" width="800" height="450" loading="lazy" alt="Mid-duel with the full HUD: both duelists at 2 HP, Water and Fire in the air"></a></li>
-      <li><a href="assets/shot-03-clash-1600.webp"><img src="assets/shot-03-clash-800.webp" width="800" height="450" loading="lazy" alt="Two spells collide between the duelists"></a></li>
-      <li><a href="assets/shot-01-convergence-1600.webp"><img src="assets/shot-01-convergence-800.webp" width="800" height="450" loading="lazy" alt="Convergence strikes the rival"></a></li>
-      <li><a href="assets/shot-05-guard-1600.webp"><img src="assets/shot-05-guard-800.webp" width="800" height="450" loading="lazy" alt="A Guard catches an incoming Grass spell"></a></li>
-      <li><a href="assets/shot-02-planning-1600.webp"><img src="assets/shot-02-planning-800.webp" width="800" height="450" loading="lazy" alt="Planning a turn, with the spell wheel and both duelists’ mana on screen"></a></li>
-      <li><a href="assets/shot-04-arcane-veto-1600.webp"><img src="assets/shot-04-arcane-veto-800.webp" width="800" height="450" loading="lazy" alt="The Arcane Veto with five Arcana cards"></a></li>
+      <li><a href="assets/shot-10-duel-1600.webp"><img src="assets/shot-10-duel-800.webp" width="800" height="450" loading="lazy" alt="Fire and Guard meet in front of the Academy, seen from behind the Wizard’s shoulder"></a></li>
+      <li><a href="assets/shot-11-hud-1600.webp"><img src="assets/shot-11-hud-800.webp" width="800" height="450" loading="lazy" alt="Mid-duel on the volcano with the full HUD: a Light spell crosses the lane"></a></li>
+      <li><a href="assets/shot-12-convergence-1600.webp"><img src="assets/shot-12-convergence-800.webp" width="800" height="450" loading="lazy" alt="A Convergence strikes among the floating ruins under a red moon"></a></li>
+      <li><a href="assets/shot-13-boons-1600.webp"><img src="assets/shot-13-boons-800.webp" width="800" height="450" loading="lazy" alt="Choosing one of three Boons during an Ascendant Trial"></a></li>
+      <li><a href="assets/shot-14-gauntlet-1600.webp"><img src="assets/shot-14-gauntlet-800.webp" width="800" height="450" loading="lazy" alt="The Echo Gauntlet: another player’s Echo and its Boons, before the duel"></a></li>
+      <li><a href="assets/shot-15-menu-1600.webp"><img src="assets/shot-15-menu-800.webp" width="800" height="450" loading="lazy" alt="The main menu with Journey, Quick Duel, Friend Duel, Ascendant Trials and the Echo Gauntlet"></a></li>
       <li><a href="assets/shot-06-journey-1600.webp"><img src="assets/shot-06-journey-800.webp" width="800" height="450" loading="lazy" alt="The Journey campaign map"></a></li>
       <li><a href="assets/shot-07-ascendant-trials-1600.webp"><img src="assets/shot-07-ascendant-trials-800.webp" width="800" height="450" loading="lazy" alt="Choosing an Ascendant Trial"></a></li>
     </ul>
@@ -352,11 +365,11 @@
     </div>
     <div class="modes">
       <article class="mode">
-        <img src="assets/shot-06-journey-800.webp" srcset="assets/shot-06-journey-800.webp 800w, assets/shot-06-journey-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 560px" width="800" height="450" loading="lazy" alt="The Journey map, a path of rival nodes across a moonlit landscape">
+        <img src="assets/shot-06-journey-800.webp" srcset="assets/shot-06-journey-800.webp 800w, assets/shot-06-journey-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 560px" width="800" height="450" loading="lazy" alt="The last act of the Journey: floating isles and a dark citadel under a red moon">
         <div class="mode-copy">
           <p class="mode-tag">Start here</p>
           <h3>Journey</h3>
-          <p>A two-act campaign of 24 duels. Act I teaches the game rival by rival; Act II brings every rival back stronger.</p>
+          <p>A campaign of 24 duels in six acts, each in its own land. The first three teach the game rival by rival; the last three bring every rival back stronger.</p>
         </div>
       </article>
       <article class="mode">
@@ -369,9 +382,26 @@
       </article>
     </div>
     <ul class="mode-list">
-      <li><h3>VS AI</h3><p>Set the rules, choose your rival and its difficulty.</p></li>
-      <li><h3>Hotseat</h3><p>Two players, one device.</p></li>
-      <li><h3>Friend Duel</h3><p>A PvP wizard duel against a friend online: share a private code to start.</p></li>
+      <li><h3>Echo Gauntlet</h3><p>Ranked runs against other players&#8217; Echoes: grow stronger by day, face an Echo by night, and win five.</p></li>
+      <li><h3>Quick Duel</h3><p>A computer rival at your difficulty, or a friend beside you on one device.</p></li>
+      <li><h3>Friend Duel</h3><p>A PvP wizard duel online: send a friend a link, and one tap brings them to your room.</p></li>
+    </ul>
+  </section>
+
+  <!-- 5b. Seasons -->
+  <section class="section" id="seasons" aria-labelledby="seasons-title">
+    <div class="section-head">
+      <p class="kicker">Six seasons, every year</p>
+      <h2 id="seasons-title">Every two months, <span class="gold">a new school rises.</span></h2>
+      <p class="lede">Each season brings a free track with its own outfit, spell trail, victory celebration, frame and title. Everything on it is earned by playing.</p>
+    </div>
+    <ul class="seasons">
+      <li class="season"><img src="assets/seasons/first-light.webp" width="480" height="473" loading="lazy" alt="The Wizard in white and ivory robes"><h3>First Light</h3><p class="passive">January, February</p><p>Ivory Master for the Wizard</p></li>
+      <li class="season"><img src="assets/seasons/the-greening.webp" width="480" height="473" loading="lazy" alt="The Footman in green armor with a blossom shield"><h3>The Greening</h3><p class="passive">March, April</p><p>Blossomguard for the Footman</p></li>
+      <li class="season"><img src="assets/seasons/high-tide.webp" width="480" height="473" loading="lazy" alt="The Lich in sea-green robes patterned like waves"><h3>High Tide</h3><p class="passive">May, June</p><p>Tidebound for the Lich</p></li>
+      <li class="season"><img src="assets/seasons/the-kindling.webp" width="480" height="473" loading="lazy" alt="The Wizard in black robes cracked with embers"><h3>The Kindling</h3><p class="passive">July, August</p><p>Pyre Magister for the Wizard</p></li>
+      <li class="season"><img src="assets/seasons/stonewake.webp" width="480" height="473" loading="lazy" alt="The Footman with a stone shield ringed in carved marks"><h3>Stonewake</h3><p class="passive">September, October</p><p>Runestone Warden for the Footman</p></li>
+      <li class="season"><img src="assets/seasons/the-long-night.webp" width="480" height="473" loading="lazy" alt="The Lich in a violet shroud full of stars"><h3>The Long Night</h3><p class="passive">November, December</p><p>Star Shroud for the Lich</p></li>
     </ul>
   </section>
 
@@ -466,15 +496,15 @@
     </div>
     <ul class="why">
       <li><strong>No ads.</strong> Nothing between you and the duel.</li>
-      <li><strong>A full campaign.</strong> Two acts, 24 duels, every rival.</li>
+      <li><strong>A full campaign.</strong> Six acts, 24 duels, every rival.</li>
       <li><strong>A roguelike climb.</strong> 14 floors, a boss, an endless climb and a Weekly Trial.</li>
       <li><strong>Twelve duelists.</strong> Voiced heroes and rivals, each with a passive of their own.</li>
       <li><strong>45 Arcana.</strong> Rules that change from duel to duel.</li>
-      <li><strong>Play your way.</strong> VS AI at your difficulty, Hotseat on one device, Friend Duel online.</li>
-      <li><strong>Something to chase.</strong> Cosmetics, school mastery and weekly goals.</li>
+      <li><strong>Play your way.</strong> A computer rival at your difficulty, two players on one device, or a Friend Duel by link.</li>
+      <li><strong>Something to chase.</strong> Seasons, daily quests, wings, companions and weapons, all earned by playing.</li>
       <li><strong>Made to be comfortable.</strong> Reduced Motion, Large Text, subtitles and UI scale.</li>
     </ul>
-    <p class="note">Plays offline. Friend Duel, cloud save, the Weekly Trial and leaderboards need an internet connection.</p>
+    <p class="note">Plays offline. Friend Duel, the Echo Gauntlet, cloud save, the Weekly Trial and leaderboards need an internet connection.</p>
   </section>
 
   <!-- 8. The final call -->
@@ -522,6 +552,7 @@
 </dialog>
 
 <script src="site.js" defer></script>
+<script src="clash.js" defer></script>
 <!-- Cloudflare Web Analytics: cookie-free visit counts (see the privacy policy) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "668414665a1d4cda9459548069fe21a7"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
