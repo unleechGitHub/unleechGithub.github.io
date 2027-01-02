@@ -278,3 +278,15 @@ if (logoEmblem && !calm.matches) {
     logoEmblem.src = logoEmblem.dataset.motion;
   });
 }
+
+// The finishers: each loop is fetched when it comes near, plays only while in view, and never under reduced motion or
+// for a visitor who saves data (the picture stays).
+if ('IntersectionObserver' in window && !calm.matches && !(navigator.connection && navigator.connection.saveData)) {
+  const near = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+    target.near = isIntersecting;
+    if (!isIntersecting) { if (target.src) target.pause(); return; }
+    const first = !target.src; if (first) target.src = target.dataset.src;
+    setTimeout(() => { if (target.near) target.play().then(() => target.classList.add('on')).catch(() => {}); }, first ? target.dataset.wait : 0);
+  }), { rootMargin: '80px' });
+  document.querySelectorAll('.finisher video').forEach((film, i) => { film.dataset.wait = [0, 1300, 600, 900, 300, 1700][i % 6]; near.observe(film); });   // not all in step
+}

@@ -413,20 +413,37 @@
     </div>
   </section>
 
+  <!-- 5b2. Finishers: silent loops, each fetched only when it comes near (site.js) -->
+  <section class="section" id="finishers" aria-labelledby="finishers-title">
+    <div class="section-head">
+      <p class="kicker">Finishers</p>
+      <h2 id="finishers-title">Win the duel. <span class="gold">Choose how it ends.</span></h2>
+      <p class="lede">Fifteen finishers for the last blow. One is yours from the start, eight more are earned by playing, and six come only with a season.</p>
+    </div>
+    <ul class="finishers">
+      <li class="finisher"><div class="finisher-view"><img src="assets/finishers/toad.webp" width="560" height="560" loading="lazy" alt="A fallen Devil turns green and becomes a toad"><video data-src="assets/finishers/toad.mp4" width="560" height="560" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><h3>Toad Away</h3><p>They leave as a toad.</p></li>
+      <li class="finisher"><div class="finisher-view"><img src="assets/finishers/gold.webp" width="560" height="560" loading="lazy" alt="A fallen Footman turns to gold and bursts into coins"><video data-src="assets/finishers/gold.mp4" width="560" height="560" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><h3>Solid Gold</h3><p>A statue first, then loose change.</p></li>
+      <li class="finisher"><div class="finisher-view"><img src="assets/finishers/bolt.webp" width="560" height="560" loading="lazy" alt="Lightning shows a Guard's bones and leaves a heap of ash with two blinking eyes"><video data-src="assets/finishers/bolt.mp4" width="560" height="560" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><h3>Bolt from the Blue</h3><p>Two flashes, one heap of ash.</p></li>
+      <li class="finisher"><div class="finisher-view"><img src="assets/finishers/book.webp" width="560" height="560" loading="lazy" alt="A fallen Lich turns to paper and a great book shuts on him"><video data-src="assets/finishers/book.mp4" width="560" height="560" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><h3>Closed Book</h3><p>Their story ends on this page.</p></li>
+      <li class="finisher"><div class="finisher-view"><img src="assets/finishers/ribbon.webp" width="560" height="560" loading="lazy" alt="A fallen Wizard unwinds into a pile of red ribbon"><video data-src="assets/finishers/ribbon.mp4" width="560" height="560" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><h3>Come Undone</h3><p>It was ribbon all along.</p></li>
+      <li class="finisher"><div class="finisher-view"><img src="assets/finishers/light.webp" width="560" height="560" loading="lazy" alt="A fallen Ghoul rises away in a beam of light"><video data-src="assets/finishers/light.mp4" width="560" height="560" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><h3>Into the Light</h3><p>Only with First Light, in January and February.</p></li>
+    </ul>
+  </section>
+
   <!-- 5c. Seasons -->
   <section class="section" id="seasons" aria-labelledby="seasons-title">
     <div class="section-head">
       <p class="kicker">Six seasons, every year</p>
       <h2 id="seasons-title">Every two months, <span class="gold">a new school rises.</span></h2>
-      <p class="lede">Each season brings a free track with its own outfit, a companion or wings, a spell trail, a victory celebration, a frame and a title. Everything on it is earned by playing.</p>
+      <p class="lede">Each season brings a free track with its own outfit, a companion or wings, a spell trail, a victory celebration, a finisher, a frame and a title. Everything on it is earned by playing.</p>
     </div>
     <ul class="seasons">
-      <li class="season"><img src="assets/seasons/first-light.webp" width="480" height="473" loading="lazy" alt="The Wizard in white and ivory robes"><img class="season-item" src="assets/seasons/sun-item.webp" width="192" height="192" loading="lazy" alt=""><h3>First Light</h3><p class="passive">January, February</p><p class="season-gift">Sun Spirit companion</p><p>Ivory Master for the Wizard</p></li>
-      <li class="season"><img src="assets/seasons/the-greening.webp" width="480" height="473" loading="lazy" alt="The Footman in green armor with a blossom shield"><img class="season-item" src="assets/seasons/blossom-item.webp" width="192" height="192" loading="lazy" alt=""><h3>The Greening</h3><p class="passive">March, April</p><p class="season-gift">Blossom Wings</p><p>Blossomguard for the Footman</p></li>
-      <li class="season"><img src="assets/seasons/high-tide.webp" width="480" height="473" loading="lazy" alt="The Lich in sea-green robes patterned like waves"><img class="season-item" src="assets/seasons/jelly-item.webp" width="192" height="192" loading="lazy" alt=""><h3>High Tide</h3><p class="passive">May, June</p><p class="season-gift">Tide Jelly companion</p><p>Tidebound for the Lich</p></li>
-      <li class="season"><img src="assets/seasons/the-kindling.webp" width="480" height="473" loading="lazy" alt="The Wizard in black robes cracked with embers"><img class="season-item" src="assets/seasons/ember-item.webp" width="192" height="192" loading="lazy" alt=""><h3>The Kindling</h3><p class="passive">July, August</p><p class="season-gift">Ember Wings</p><p>Pyre Magister for the Wizard</p></li>
-      <li class="season"><img src="assets/seasons/stonewake.webp" width="480" height="473" loading="lazy" alt="The Footman with a stone shield ringed in carved marks"><img class="season-item" src="assets/seasons/pebble-item.webp" width="192" height="192" loading="lazy" alt=""><h3>Stonewake</h3><p class="passive">September, October</p><p class="season-gift">Pebble companion</p><p>Runestone Warden for the Footman</p></li>
-      <li class="season"><img src="assets/seasons/the-long-night.webp" width="480" height="473" loading="lazy" alt="The Lich in a violet shroud full of stars"><img class="season-item" src="assets/seasons/starlight-item.webp" width="192" height="192" loading="lazy" alt=""><h3>The Long Night</h3><p class="passive">November, December</p><p class="season-gift">Starlight Wings</p><p>Star Shroud for the Lich</p></li>
+      <li class="season"><img src="assets/seasons/first-light.webp" width="480" height="473" loading="lazy" alt="The Wizard in white and ivory robes"><img class="season-item" src="assets/seasons/sun-item.webp" width="192" height="192" loading="lazy" alt=""><h3>First Light</h3><p class="passive">January, February</p><p class="season-gift">Sun Spirit companion</p><p class="season-gift">Into the Light finisher</p><p>Ivory Master for the Wizard</p></li>
+      <li class="season"><img src="assets/seasons/the-greening.webp" width="480" height="473" loading="lazy" alt="The Footman in green armor with a blossom shield"><img class="season-item" src="assets/seasons/blossom-item.webp" width="192" height="192" loading="lazy" alt=""><h3>The Greening</h3><p class="passive">March, April</p><p class="season-gift">Blossom Wings</p><p class="season-gift">Pushing Up Daisies finisher</p><p>Blossomguard for the Footman</p></li>
+      <li class="season"><img src="assets/seasons/high-tide.webp" width="480" height="473" loading="lazy" alt="The Lich in sea-green robes patterned like waves"><img class="season-item" src="assets/seasons/jelly-item.webp" width="192" height="192" loading="lazy" alt=""><h3>High Tide</h3><p class="passive">May, June</p><p class="season-gift">Tide Jelly companion</p><p class="season-gift">All Washed Up finisher</p><p>Tidebound for the Lich</p></li>
+      <li class="season"><img src="assets/seasons/the-kindling.webp" width="480" height="473" loading="lazy" alt="The Wizard in black robes cracked with embers"><img class="season-item" src="assets/seasons/ember-item.webp" width="192" height="192" loading="lazy" alt=""><h3>The Kindling</h3><p class="passive">July, August</p><p class="season-gift">Ember Wings</p><p class="season-gift">Up in Smoke finisher</p><p>Pyre Magister for the Wizard</p></li>
+      <li class="season"><img src="assets/seasons/stonewake.webp" width="480" height="473" loading="lazy" alt="The Footman with a stone shield ringed in carved marks"><img class="season-item" src="assets/seasons/pebble-item.webp" width="192" height="192" loading="lazy" alt=""><h3>Stonewake</h3><p class="passive">September, October</p><p class="season-gift">Pebble companion</p><p class="season-gift">Rock Bottom finisher</p><p>Runestone Warden for the Footman</p></li>
+      <li class="season"><img src="assets/seasons/the-long-night.webp" width="480" height="473" loading="lazy" alt="The Lich in a violet shroud full of stars"><img class="season-item" src="assets/seasons/starlight-item.webp" width="192" height="192" loading="lazy" alt=""><h3>The Long Night</h3><p class="passive">November, December</p><p class="season-gift">Starlight Wings</p><p class="season-gift">Written in the Stars finisher</p><p>Star Shroud for the Lich</p></li>
     </ul>
   </section>
 
@@ -526,7 +543,7 @@
       <li><strong>Twelve duelists.</strong> Voiced heroes and rivals, each with a passive of their own.</li>
       <li><strong>45 Arcana.</strong> Rules that change from duel to duel.</li>
       <li><strong>Play your way.</strong> A computer rival at your difficulty, two players on one device, or a Friend Duel by link.</li>
-      <li><strong>Something to chase.</strong> Seasons, daily quests, wings, companions and weapons, all earned by playing.</li>
+      <li><strong>Something to chase.</strong> Seasons, daily quests, wings, companions, weapons and finishers, all earned by playing.</li>
       <li><strong>Made to be comfortable.</strong> Reduced Motion, Large Text, subtitles and UI scale.</li>
     </ul>
     <p class="note">Plays offline. Friend Duel, the Echo Gauntlet, cloud save, the Weekly Trial and leaderboards need an internet connection.</p>

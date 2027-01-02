@@ -677,3 +677,14 @@ p, .lede { text-wrap: pretty; }
   .clash-side { width: 42%; } .clash-card { width: 19%; top: 24%; }
   .clash-over > p { font-size: .9rem; margin-bottom: 10px; } .clash-over .hero-actions { gap: 8px; }
 }
+
+/* Finishers: six silent loops. The picture shows until its film plays, and stays under Reduced Motion. */
+.finishers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 32px) clamp(12px, 1.8vw, 24px); }
+.finisher { text-align: center; }
+.finisher-view { position: relative; aspect-ratio: 1; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; background: var(--panel); margin-bottom: 14px; }
+.finisher-view img, .finisher-view video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.finisher-view video { opacity: 0; transition: opacity .3s ease; }
+.finisher-view video.on { opacity: 1; }
+.finisher h3 { font: 600 1.25rem/1.2 var(--head); margin: 0 0 4px; }
+.finisher p { margin: 0 auto; max-width: 30ch; color: var(--muted); font-size: 1rem; text-wrap: balance; }
+@media (max-width: 640px) { .finishers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .finisher h3 { font-size: 1.08rem; } .finisher p { font-size: .95rem; } }
